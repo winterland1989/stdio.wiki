@@ -139,4 +139,4 @@ Percentage of the requests served within a certain time (ms)
  100%     27 (longest request)
 ```
 
-While these numbers can't prove we do async I/O better than base, it at least proves that libuv *is* a solution.
+While these numbers can't prove we do async I/O much better than base, it at least proves that libuv *is* a solution. Beside a little performance advantage, stdio saves considerable allocation than base. 
