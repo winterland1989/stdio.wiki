@@ -60,3 +60,81 @@ typedef struct {
   8. Then we unblock the reading thread by `tryPutMVar`.
 
 OK, that's a simpler version of how this system runing, in practice we need to handle things such as exceptions, concurrent closing, etc. But you get the idea.
+
+# Performance figures:
+
++ stdio
+
+```
+Document Path:          /
+Document Length:        500 bytes
+
+Concurrency Level:      100
+Time taken for tests:   3.053 seconds
+Complete requests:      1000000
+Failed requests:        0
+Keep-Alive requests:    1000000
+Total transferred:      604000000 bytes
+HTML transferred:       500000000 bytes
+Requests per second:    327548.28 [#/sec] (mean)
+Time per request:       0.305 [ms] (mean)
+Time per request:       0.003 [ms] (mean, across all concurrent requests)
+Transfer rate:          193202.31 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.0      0       4
+Processing:     0    0   0.3      0      20
+Waiting:        0    0   0.3      0      20
+Total:          0    0   0.3      0      23
+
+Percentage of the requests served within a certain time (ms)
+  50%      0
+  66%      0
+  75%      0
+  80%      0
+  90%      0
+  95%      0
+  98%      1
+  99%      1
+ 100%     23 (longest request)
+```
+
++ network
+
+```
+Document Path:          /
+Document Length:        500 bytes
+
+Concurrency Level:      100
+Time taken for tests:   3.255 seconds
+Complete requests:      1000000
+Failed requests:        0
+Keep-Alive requests:    1000000
+Total transferred:      604000000 bytes
+HTML transferred:       500000000 bytes
+Requests per second:    307261.48 [#/sec] (mean)
+Time per request:       0.325 [ms] (mean)
+Time per request:       0.003 [ms] (mean, across all concurrent requests)
+Transfer rate:          181236.26 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.0      0       1
+Processing:     0    0   0.3      0      26
+Waiting:        0    0   0.3      0      26
+Total:          0    0   0.3      0      27
+
+Percentage of the requests served within a certain time (ms)
+  50%      0
+  66%      0
+  75%      0
+  80%      0
+  90%      0
+  95%      1
+  98%      1
+  99%      1
+ 100%     27 (longest request)
+```
+
+While these numbers can't prove we do async I/O better than base, it at least proves that libuv *is* a solution.
