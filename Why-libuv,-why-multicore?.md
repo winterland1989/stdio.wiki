@@ -1,6 +1,6 @@
 Alright, so i finally got time to explain the whole I/O system in stdio ;) , the code is not production ready yet, but the big framework has been laid out. 
 
-# Why libuv
+# Why libuv?
 
 First, one haskeller must ask, why use libuv when we already have a nice I/O manager: [mio](http://haskell.cs.yale.edu/wp-content/uploads/2013/08/hask035-voellmy.pdf). Hear hear, the problems are following:
 
@@ -16,7 +16,7 @@ So how libuv solve those problems? In my opinion, it does these two things extre
  
 So once we figure out a way to bridge libuv with ghc's light weight threads runtime, we got everything we want.
 
-# why multicore
+# why multicore?
 
 Before introducing the architecture of stdio, i'd like to explain to people whose mind is set on single-thread event-loop, they often underestimate the power of mutiple-threaded program.
 
