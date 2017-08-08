@@ -2,7 +2,7 @@ Alright, so i finally got time to explain the whole I/O system in stdio ;) , the
 
 # Why libuv
 
-First, you must ask, why use libuv when we already have a nice I/O manager: [mio](http://haskell.cs.yale.edu/wp-content/uploads/2013/08/hask035-voellmy.pdf). Hear hear, the problems are following:
+First, one haskeller must ask, why use libuv when we already have a nice I/O manager: [mio](http://haskell.cs.yale.edu/wp-content/uploads/2013/08/hask035-voellmy.pdf). Hear hear, the problems are following:
 
 + We have to support seperate async I/O backend for different platform, the complexity lies in that, not only different platforms have different kind of quirks, some platforms may even have different model for async I/O. Namely window IOCP's model is very different from epoll and kqueue: on windows, you ask for I/O action and wait for OS give you result back, while using epoll is like asking OS to notify you when event is coming, then you have to do the I/O yourself.
 
