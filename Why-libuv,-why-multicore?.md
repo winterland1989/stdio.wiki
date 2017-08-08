@@ -30,7 +30,7 @@ OK then, In short words: we allocate a *slot* for each file descriptor, during t
 
 That sounds simple doesn't it, in order to make it work, we use some additional data structures:
 
-+ We use one event loop per capability([what is a capability?](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Rts/Scheduler#Capabilities). each loop is managed by a `UVManager`. It records the `uv_loop_t` pointer, a free slot list, and an array of `MVars` which we call it the *blocktable*.
++ We use one event loop per capability([what is a capability?](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Rts/Scheduler#Capabilities)). each loop is managed by a `UVManager`. It records the `uv_loop_t` pointer, a free slot list, and an array of `MVars` which we call it the *blocktable*.
 
 + we allocate a struct to attached on each `uv_loop_t` using the `uv_loop_t->data` field:
 
