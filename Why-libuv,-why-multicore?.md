@@ -26,9 +26,9 @@ Isn't light weight threads are heavier than callbacks? Well, you will be surpris
 
 # So how does stdio do it?
 
-OK then, how do we combine libuv with ghc runtime? In short words: we allocate a slot for each file descriptor, , during the callback we use a array to record finished file descriptor's slot, then we use that slot to unblock thread which is blocked by the file descriptor.
+OK then, In short words: we allocate a *slot* for each file descriptor, during the callback we use a array to record finished file descriptor's slot, then we use that slot to unblock thread which is blocked by the file descriptor.
 
-That sound simple doesn't it, in fact we have to use some additional data structures to make that plan work:
+That sounds simple doesn't it, in order to make it work, we use some additional data structures:
 
 + We use one event loop per capability([what is a capability?](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Rts/Scheduler#Capabilities). each loop is managed by a `UVManager`. It records the `uv_loop_t` pointer, a free slot list, and an array of `MVars` which we call it the *blocktable*.
 
