@@ -10,9 +10,9 @@ First, one haskeller must ask, why use libuv when we already have a nice I/O man
 
 So how libuv solve those problems? In my opinion, it does these two things extremly well:
 
-+ It establish a unified async model based on callbacks, which leverage different platforms' event system. All quirks, platform differences are hidden from you.
++ It established an unified async model based on callbacks, which leverage different platforms' event system. All quirks, platform differences are hidden from you.
 
-+ It establish a UTF-8 everywhere convention, and doing encoding/decoding to UTF-16 on windows behide the scenes. It can even correctly handle ansi escape code on window, again by doing translation for you. 
++ It established an UTF-8 everywhere convention, and doing encoding/decoding to UTF-16 on windows behide the scenes. It can even correctly handle ansi escape code on window, again by doing translation for you. 
  
 So once we figure out a way to bridge libuv with ghc's light weight threads runtime, we got everything we want.
 
