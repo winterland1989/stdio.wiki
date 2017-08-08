@@ -46,9 +46,9 @@ typedef struct {
 
 + The blocktable, `event_queue`, `buffer_table`, `buffer_size_table` and `result_table`, their sizes are all sync with slot's total number, i.e. once we run out of slots, we double those arrays and inject more slots into free slot list. The slot is just an integer ranging from `0` to blocktable size.
 
-+ One we open a file or socket or tty, etc. We allocate two slot: one for read and another for write, now comes the important part: the slot number is used to decide which `MVar` to blocking when doing I/O, and which buffer should be used during callback. 
++ One we open a file or socket or tty, etc. We allocate two slots: one for reading and another for writing, **the slot number is used to decide which `MVar` to blocking when doing I/O, and which buffer should be used during callback**. 
 
-+ Now things become easy, let's take aync read as example:
++ Let's take aync read as example:
 
   1. We prepare our reading buffer, poke the buffer pointer and buffer size into hs_loop_data.
   2. We block our reading thread by `takeMVar`, the `MVar` is the one in blocktable undering reading slot index.
