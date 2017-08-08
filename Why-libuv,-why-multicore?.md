@@ -52,7 +52,7 @@ typedef struct {
 
 + Let's take aync reading as an example:
 
-  1. Prepare the reading buffer, poke the buffer pointer and buffer size into `hs_loop_data`'s fields:  `buffer_table` and `buffer_size_table`.
+  1. Prepare the reading buffer, poke the buffer pointer and buffer size into `hs_loop_data`'s fields:  `buffer_table` and `buffer_size_table` under reading slot.
   2. Block the reading thread with `takeMVar`, the `MVar` is the one in blocktable undering reading slot index.
   3. Our uv manager thread is scheduled to run, we call `uv_run` in `UV_RUN_NOWAIT` mode.
   4. If our data is not ready, then nothing happened.
