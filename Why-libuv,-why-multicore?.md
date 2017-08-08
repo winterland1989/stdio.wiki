@@ -48,14 +48,14 @@ typedef struct {
 
 + One we open a file or socket or tty, etc. We allocate two slots: one for reading and another for writing, **the slot number is used to decide which `MVar` to blocking when doing I/O, and which buffer should be used during callback**. 
 
-+ Let's take aync read as example:
++ Let's take aync reading as an example:
 
-  1. We prepare our reading buffer, poke the buffer pointer and buffer size into hs_loop_data.
-  2. We block our reading thread by `takeMVar`, the `MVar` is the one in blocktable undering reading slot index.
+  1. Prepare the reading buffer, poke the buffer pointer and buffer size into `hs_loop_data`'s fields:  `buffer_table` and `buffer_size_table`.
+  2. Block the reading thread with `takeMVar`, the `MVar` is the one in blocktable undering reading slot index.
   3. Our uv manager thread is scheduled to run, we call `uv_run` in `UV_RUN_NOWAIT` mode.
   4. If our data is not ready, then nothing happened.
-  5. If our data is ready, during `uv_run` a C callback we provide will be called(no need to call back into haskell):
-  6. The callback fetch buffer from `buffer_table` and `buffer_size_table` using slot number(we pass this using `uv_handle_t` 's data field). fill the buffer, increase event_counter and append the slot to `event_queue`.
+  5. If our data is ready, during `uv_run` a C callback we provide will be called(no need to call back into haskell).
+  6. The callback will fetch buffer from `buffer_table` and `buffer_size_table` using slot number(we pass this using `uv_handle_t` 's data field). fill the buffer, increase event_counter and append the slot to `event_queue`.
   7. After `uv_run` we read the event_counter, if there're events happend, we fetch the event's slot from `event_queue`.
   8. Then we unblock the reading thread by `tryPutMVar`.
 
