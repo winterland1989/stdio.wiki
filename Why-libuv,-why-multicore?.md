@@ -24,6 +24,8 @@ This is not a new idea that a combination of event-loop and a multiple threaded 
 
 Isn't light weight threads are heavier than callbacks? Well, you will be surprised finding that in ghc or golang, how light the thread is: small initial stack(~4k) plus some registers, a small heap object to manager those thing, a schedule manager to load these register back and forth, that's it. In a blink of eye thousand threads have been switched one after another just like functions calls in other languages, the overhead is low enough to not be a concern.
 
+Besides leveraging more CPU cores, we got share-memory data strcutures. For example in haskell we have `IORef` for CAS across threads, `MVar` as locks, and `TVar` as transcation data access. In golang people use channels to build great performance programs. These things are not be possible if we are forced to use a single threaded event-loop(Yeap, node.js, I'm talking about you).
+
 # So how does stdio do it?
 
 OK then, In short words: we allocate a *slot* for each file descriptor, during the callback we use a array to record finished file descriptor's slot, then we use that slot to unblock thread which is blocked by the file descriptor.
