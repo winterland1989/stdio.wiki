@@ -1,4 +1,4 @@
-Welcome to the haskell stdio wiki!
+Welcome to the haskell stdio wiki! This wiki is still under construction, feel free to add more pages!
 
 Introductions:
 
