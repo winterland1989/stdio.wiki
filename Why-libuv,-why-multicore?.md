@@ -44,7 +44,7 @@ typedef struct {
 } hs_loop_data;
 ```
 
-+ The blocktable, `event_queue`, `buffer_table`, `buffer_size_table` and `result_table`, their sizes are all sync with slot's total number, i.e. once we're running of slot, we double those arrays and inject more slots into free slot list. The slot is just a integer with the range from `0` to blocktable size.
++ The blocktable, `event_queue`, `buffer_table`, `buffer_size_table` and `result_table`, their sizes are all sync with slot's total number, i.e. once we run out of slots, we double those arrays and inject more slots into free slot list. The slot is just a integer with the range from `0` to blocktable size.
 
 + One we open a file or socket or tty, etc. We allocate two slot: one for read and another for write, now comes the important part: the slot number is used to decide which `MVar` to blocking when doing I/O, and which buffer should be used during callback. 
 
