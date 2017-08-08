@@ -16,7 +16,7 @@ So how libuv solve those problems? In my opinion, it does these two things extre
  
 So once we figure out a way to bridge libuv with ghc's light weight threads runtime, we got everything we want.
 
-# why multicore?
+# why multicore
 
 Before introducing the architecture of stdio, i'd like to explain to people whose mind is set on single-thread event-loop, they often underestimate the power of mutiple-threaded program.
 
