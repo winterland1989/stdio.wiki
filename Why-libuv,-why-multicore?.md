@@ -34,7 +34,7 @@ That sounds simple doesn't it, in order to make it work, we use some additional 
 
 + We use one event loop per capability([what is a capability?](https://ghc.haskell.org/trac/ghc/wiki/Commentary/Rts/Scheduler#Capabilities)). each loop is managed by a `UVManager`. It records the `uv_loop_t` pointer, a free slot list, and an array of `MVars` which we call it the *blocktable*.
 
-+ we allocate a struct to attached on each `uv_loop_t` using the `uv_loop_t->data` field:
++ we allocate a struct and attach it to each `uv_loop_t` using the `uv_loop_t->data` field:
 
 ```
 typedef struct {
