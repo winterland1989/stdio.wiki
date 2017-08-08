@@ -8,9 +8,9 @@ First, one haskeller must ask, why use libuv when we already have a nice I/O man
 
 + Windows and unix doesn't agree on how unicode things should be present when doing I/O, file path, console input and output, etc. Windows provide utf-16 based system API for almost everything, but on unix we only use null-terminated strings, which may not have any encoding at all.
 
-So how libuv solve that? In my opinion, it does these two things extremly well:
+So how libuv solve those problems? In my opinion, it does these two things extremly well:
 
-+ It establish a unified async model based on callbacks, which leverage different platforms' event system. All quirks, platform differences are hided from you.
++ It establish a unified async model based on callbacks, which leverage different platforms' event system. All quirks, platform differences are hidden from you.
 
 + It establish a UTF-8 everywhere convention, and doing encoding/decoding to UTF-16 on windows behide the scenes. It can even correctly handle ansi escape code on window, again by doing translation for you. 
  
